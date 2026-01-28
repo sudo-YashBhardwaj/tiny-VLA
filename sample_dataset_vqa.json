@@ -1,0 +1,72 @@
+[
+  {
+    "id": "frame_000000_1",
+    "image": "data/processed/video_o5LxOWSQSIk/frames/frame_000000.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Where should I dig next?"
+      },
+      {
+        "from": "gpt",
+        "value": "Dig the dirt pile on the left, ahead at coordinates [1, 118, 452, 533]. <ACTION_APPROACH>"
+      }
+    ]
+  },
+  {
+    "id": "frame_000002_4",
+    "image": "data/processed/video_o5LxOWSQSIk/frames/frame_000002.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Identify the digging target."
+      },
+      {
+        "from": "gpt",
+        "value": "Target: dirt pile at [828, 201, 1278, 719], right, ahead. Confidence: medium."
+      }
+    ]
+  },
+  {
+    "id": "frame_000003_6",
+    "image": "data/processed/video_o5LxOWSQSIk/frames/frame_000003.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Identify the digging target."
+      },
+      {
+        "from": "gpt",
+        "value": "Target: dirt pile at [1, 126, 506, 719], left, ahead. Confidence: medium."
+      }
+    ]
+  },
+  {
+    "id": "frame_000004_9",
+    "image": "data/processed/video_o5LxOWSQSIk/frames/frame_000004.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "What should I do next?"
+      },
+      {
+        "from": "gpt",
+        "value": "Bucket is empty. Approach the dirt pile on the right, ahead at [694, 108, 1278, 713]. <ACTION_APPROACH>"
+      }
+    ]
+  },
+  {
+    "id": "frame_000006_12",
+    "image": "data/processed/video_o5LxOWSQSIk/frames/frame_000006.jpg",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "What should I do next?"
+      },
+      {
+        "from": "gpt",
+        "value": "Target the dirt pile on the center, ahead at [412, 324, 857, 558]. <ACTION_APPROACH>"
+      }
+    ]
+  }
+]

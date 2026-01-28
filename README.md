@@ -32,16 +32,29 @@ python train.py --dataset data/processed/dataset.json --epochs 2
 python data_engine.py --videos data/videos.txt --output data/processed
 ```
 
+The dataset generation pipeline uses **Florence-2-large-ft** for automated frame analysis (phrase grounding, captioning, and VQA). See `sample_dataset_vqa.json` for example dataset entries.
+
 ## Architecture
 
-- **Base Model**: Qwen3-VL-2B-Instruct
-- **Fine-tuning**: LoRA (rank=16)
-- **Quantization**: 4-bit (NF4)
-- **Dataset Format**: LLaVA-style conversations
+- **Base Model**: Qwen3-VL-2B-Instruct (2B parameters)
+- **Fine-tuning**: LoRA (rank=16, alpha=32) with 4-bit NF4 quantization
+- **Trainable Parameters**: ~17M (0.8% of total)
+- **Dataset Format**: LLaVA-style conversations with bounding box coordinates `[x1, y1, x2, y2]`
+
+## Training
+
+**Hyperparameters:**
+- Learning rate: 2e-4
+- Batch size: 1 × 16 (gradient accumulation) = 16 effective
+- Epochs: 2
+- Max sequence length: 1024 tokens
+- FP16 mixed precision, gradient checkpointing enabled
+
+**Memory Requirements:**
+- Training: ~10GB VRAM
+- Inference: ~6GB VRAM
 
 ## Examples
-
-The following examples demonstrate Tiny-VLA's ability to detect target piles and provide precise bounding box coordinates for operational guidance.
 
 ### Example 1: Center Pile Detection (Far)
 
@@ -50,7 +63,6 @@ The following examples demonstrate Tiny-VLA's ability to detect target piles and
 **Response:** "Dig the dirt pile on the center, far at coordinates [618, 231, 1127, 479]. <ACTION_APPROACH>"
 
 ![Example 1](examples/frame_000071.jpg)
-
 
 ### Example 2: Left Pile Detection
 
@@ -66,3 +78,4 @@ The following examples demonstrate Tiny-VLA's ability to detect target piles and
 - `train.py`: Training script
 - `demo.py`: Inference interface
 - `model.py`: Model wrapper
+- `sample_dataset_vqa.json`: Sample dataset format
